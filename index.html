@@ -429,19 +429,26 @@ const island=new THREE.Group(); scene.add(island);
   });
 })();
 
-/* 小屋支架 + 珊瑚粉屋顶 */
+/* 小屋支架 + 珊瑚粉屋顶（玩家进入厨房时整体淡出，避免遮挡视线） */
+const ROOF_FADE=[];
+function addRoofPart(m){
+  m.material=m.material.clone();
+  m.material.transparent=true;
+  ROOF_FADE.push(m);
+  return m;
+}
 (function buildRoof(){
   [[-7.6,-4.6],[7.6,-4.6],[-7.6,-1],[7.6,-1]].forEach(([px,pz])=>{
     const p=cyl(.16,.18,3.4,PAL.woodD,12); p.position.set(px,1.7,pz); scene.add(p);
   });
-  const roof=new THREE.Mesh(new THREE.BoxGeometry(17.4,.5,5.2),mat(PAL.peach));
+  const roof=addRoofPart(new THREE.Mesh(new THREE.BoxGeometry(17.4,.5,5.2),mat(PAL.peach)));
   roof.position.set(0,3.6,-2.8); roof.castShadow=true; scene.add(roof);
-  const roofTop=new THREE.Mesh(new THREE.BoxGeometry(17.8,.35,5.8),mat(PAL.peachDeep));
+  const roofTop=addRoofPart(new THREE.Mesh(new THREE.BoxGeometry(17.8,.35,5.8),mat(PAL.peachDeep)));
   roofTop.position.set(0,3.95,-2.8); roofTop.castShadow=true; scene.add(roofTop);
-  const awning=new THREE.Mesh(new THREE.BoxGeometry(17,.24,3),mat(PAL.lemon));
+  const awning=addRoofPart(new THREE.Mesh(new THREE.BoxGeometry(17,.24,3),mat(PAL.lemon)));
   awning.position.set(0,3.0,-0.3); awning.rotation.x=.3; awning.castShadow=true; scene.add(awning);
   // 招牌
-  const signBoard=box(3.4,1.1,.22,PAL.white,0,3.2,-5.35);
+  const signBoard=addRoofPart(box(3.4,1.1,.22,PAL.white,0,3.2,-5.35));
   scene.add(signBoard);
   const cnv=document.createElement('canvas'); cnv.width=256; cnv.height=88;
   const c2=cnv.getContext('2d');
@@ -450,10 +457,21 @@ const island=new THREE.Group(); scene.add(island);
   c2.textAlign='center'; c2.textBaseline='middle';
   c2.fillText('云朵厨房',128,48);
   const st=new THREE.CanvasTexture(cnv);
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.05),
-    new THREE.MeshBasicMaterial({map:st,transparent:true}));
+  const sign=addRoofPart(new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.05),
+    new THREE.MeshBasicMaterial({map:st,transparent:true})));
   sign.position.set(0,3.2,-5.22); scene.add(sign);
 })();
+let roofOpacity=1;
+function updateRoofFade(dt){
+  const target=(state==='play'&&player.pos.z<.5)?.14:1;
+  if(Math.abs(roofOpacity-target)>.004){
+    roofOpacity=lerp(roofOpacity,target,Math.min(1,dt*5));
+    ROOF_FADE.forEach(m=>{
+      m.material.opacity=roofOpacity;
+      m.castShadow=roofOpacity>.5;
+    });
+  }
+}
 
 /* ---------------- 漂浮云朵 ---------------- */
 const clouds=[];
@@ -1691,6 +1709,7 @@ function updateCamera(dt){
 
 /* ---------------- 环境动画 ---------------- */
 function updateAmbient(dt){
+  updateRoofFade(dt);
   clouds.forEach(c=>{
     c.position.x+=c.userData.speed*dt;
     if(c.position.x>70) c.position.x=-70;
