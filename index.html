@@ -66,6 +66,7 @@
   .order-dish{font-size:15px;line-height:1;color:var(--ink);}
   .order-patience{width:100%;height:8px;background:#F3E9DD;border-radius:99px;overflow:hidden;margin-top:2px;}
   .order-patience i{display:block;height:100%;border-radius:99px;background:var(--mint);transition:background .3s;}
+  .order-pts{font-size:12px;color:var(--peach-deep);line-height:1;font-weight:400;}
   .order-card.hurry .order-patience i{background:var(--peach-deep);}
   .order-card.hurry .order-face{animation:faceWorry .5s infinite alternate;}
   @keyframes faceWorry{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -156,6 +157,44 @@
     .panel{padding:22px 18px 20px;border-radius:26px;}
     #time-wrap{width:34vw;}
   }
+  @media (max-width:400px){
+    .order-card{width:70px;padding:5px 7px 7px;}
+    #orders{gap:5px;}
+  }
+  /* 横屏手机适配：压缩 UI 高度，腾出画面空间 */
+  @media (orientation:landscape) and (max-height:540px){
+    .hud-top{top:calc(6px + env(safe-area-inset-top));gap:10px;}
+    .hud-pill{padding:4px 14px;border-width:2px;}
+    #score-pill b{font-size:18px}#score-pill span{font-size:11px}
+    #time-wrap{width:26vw;}
+    #time-bar{height:10px;border-width:2px;}
+    #time-num{font-size:14px;margin-top:1px;}
+    #combo-tag{top:38px;font-size:13px;padding:2px 12px;}
+    #mute-btn{width:36px;height:36px;font-size:16px;top:calc(6px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));}
+    #orders{top:calc(46px + env(safe-area-inset-top));gap:7px;}
+    .order-card{width:72px;padding:4px 8px 6px;border-width:2px;border-radius:15px;gap:2px;}
+    .order-face{font-size:19px}.order-dish{font-size:12px}.order-pts{font-size:11px}
+    .order-patience{height:6px;}
+    #hold-slot{bottom:calc(112px + env(safe-area-inset-bottom));gap:4px;}
+    #hold-item{font-size:13px;padding:3px 12px;border-width:2px;}#hold-item .h-ic{font-size:17px;}
+    #action-tip{font-size:13px;padding:4px 12px;border-radius:11px;}
+    #joystick{width:104px;height:104px;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));}
+    #joystick-knob{width:48px;height:48px;font-size:19px;}
+    #btn-act{width:76px;height:76px;font-size:21px;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));border-width:3px;}
+    #btn-drop{width:62px;height:62px;font-size:22px;right:calc(104px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));border-width:3px;}
+    .panel{padding:16px 20px 16px;border-radius:22px;}
+    .g-title{font-size:clamp(26px,6vw,36px);}
+    .g-sub{font-size:13px;margin:4px 0 10px;}
+    .recipe-box{padding:8px 8px 8px;margin-bottom:10px;}
+    .recipe-row{font-size:12px;padding:2px 0;}
+    .ctrl-hint{gap:10px;margin-bottom:10px;}
+    .ctrl-hint .ch{font-size:11px;}.ctrl-hint .ch b{font-size:11px;padding:3px 8px;}
+    .big-btn{font-size:19px;padding:9px 34px;}
+    #result-score{font-size:42px;}
+    .result-grid{gap:18px;margin:8px 0 12px;}
+    .result-grid .rg b{font-size:24px;}
+    .stars{font-size:34px;}
+  }
 </style>
 </head>
 <body>
@@ -198,12 +237,13 @@
     <div class="ctrl-hint">
       <div class="ch"><b>W A S D</b>电脑移动</div>
       <div class="ch"><b>E 互动</b>电脑操作</div>
-      <div class="ch"><b>Q 轻点=丢 -8</b>长按蓄力抛掷</div>
+      <div class="ch"><b>Q 轻点=丢 -8</b>长按蓄力朝前抛</div>
       <div class="ch"><b>🕹️ 摇杆</b>手机移动</div>
       <div class="ch"><b>「做！」</b>手机互动</div>
-      <div class="ch"><b>「丢」轻点=扣分</b>长按=抛进回收桶免费</div>
+      <div class="ch"><b>「丢」按住拖动</b>瞄准方向·松手抛出</div>
+      <div class="ch"><b>🗑️ 抛进回收桶</b>免费·落空扣 10</div>
     </div>
-    <div class="g-sub" style="margin-bottom:14px">⏰ 营业 120 秒 · 小心别把披萨烤糊啦！🗑️ 乱丢东西会扣分哦</div>
+    <div class="g-sub" style="margin-bottom:14px">⏰ 营业 120 秒 · 横屏竖屏都能玩 · 乱丢东西会扣分哦</div>
     <button class="big-btn" id="btn-start">开始营业！</button>
   </div>
 </div>
@@ -219,6 +259,7 @@
       <div class="rg"><b id="r-done">0</b><span>完成订单</span></div>
       <div class="rg"><b id="r-miss">0</b><span>错过顾客</span></div>
       <div class="rg"><b id="r-combo">0</b><span>最高连击</span></div>
+      <div class="rg"><b id="r-fine">0</b><span>乱丢罚款</span></div>
     </div>
     <button class="big-btn" id="btn-again">再来一天！</button>
   </div>
@@ -442,9 +483,9 @@ const island=new THREE.Group(); scene.add(island);
 (function buildSign(){
   [-1.5,1.5].forEach(px=>{
     const post=cyl(.09,.11,2.8,PAL.woodD,10);
-    post.position.set(px,1.4,-5.3); scene.add(post);
+    post.position.set(px,1.4,-7.0); scene.add(post);
   });
-  const signBoard=box(3.4,1.1,.22,PAL.white,0,3.0,-5.3);
+  const signBoard=box(3.4,1.1,.22,PAL.white,0,3.0,-7.0);
   scene.add(signBoard);
   const cnv=document.createElement('canvas'); cnv.width=256; cnv.height=88;
   const c2=cnv.getContext('2d');
@@ -455,7 +496,7 @@ const island=new THREE.Group(); scene.add(island);
   const st=new THREE.CanvasTexture(cnv);
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.05),
     new THREE.MeshBasicMaterial({map:st,transparent:true}));
-  sign.position.set(0,3.0,-5.18); scene.add(sign);
+  sign.position.set(0,3.0,-6.88); scene.add(sign);
 })();
 
 /* ---------------- 漂浮云朵 ---------------- */
@@ -755,15 +796,18 @@ for(let i=0;i<2;i++){
   bar.position.set(0,1.55,.58); bar.scale.x=.001; o.group.add(bar);
   state.bar=bar; state.glow=o.glow;
   const station=addStation({
-    id:'oven'+i, label:'烤炉', pos:new THREE.Vector3(-1.4+i*2.8,0,-1.2), mesh:o.group,
+    id:'oven'+i, label:'烤炉', pos:new THREE.Vector3(-2.4+i*4.8,0,-1.2), mesh:o.group,
     interact(){
       if(state.phase==='done'||state.phase==='burnt'){
         if(player.holding){ UI.flashTip('手是满的，先放下再拿吧'); return; }
-        const out=state.phase==='done'?state.item:'burnt';
+        const out=state.phase==='done'
+          ?(state.item==='pizza_base'?'pizza':'cooked_meat')  // 取出的是成品
+          :'burnt';
         player.hold(out);
         if(state.doneMesh) o.group.remove(state.doneMesh);
         state.doneMesh=null; state.item=null; state.phase='idle'; bar.scale.x=.001;
         o.glow.material.color.setHex(0xFF9B4D);
+        bar.material.color.setHex(0x7ED3AE);
         SFX.pickup(); return;
       }
       if(state.phase!=='idle') return;
@@ -784,18 +828,20 @@ for(let i=0;i<2;i++){
         o.glow.material.opacity=.6+Math.sin(state.progress*20)*.25;
         if(Math.random()<dt*6) FX.steam(station.pos.x+rand(-.3,.3),1.2,station.pos.z+rand(-.1,.3),.35);
         if(state.progress>=1){
-          state.phase='done'; o.glow.material.color.setHex(0x7ED3AE);
+          state.phase='done'; state.progress=0; // 重置进度，糊烤倒计时重新开始
+          o.glow.material.color.setHex(0x7ED3AE);
+          bar.material.color.setHex(0xFF8FA3); // 红条=糊烤倒计时
           state.doneMesh=createItemMesh(state.item==='pizza_base'?'pizza':'cooked_meat');
           state.doneMesh.position.set(0,1.9,0); state.doneMesh.scale.setScalar(.8);
           o.group.add(state.doneMesh); SFX.ding();
         }
       }else if(state.phase==='done'){
-        state.progress+=dt/3.2; // 再放着不管会烤糊
-        bar.scale.x=.001;
+        state.progress+=dt/4.2; // 烤好后有 4.2 秒保鲜期，倒计时结束才糊
+        bar.scale.x=clamp(state.progress,0,1);
         o.glow.material.color.setHex(0xFF8FA3);
         if(Math.random()<dt*4) FX.steam(station.pos.x,1.2,station.pos.z,.3);
         if(state.progress>=1){
-          state.phase='burnt';
+          state.phase='burnt'; bar.scale.x=.001;
           if(state.doneMesh) o.group.remove(state.doneMesh);
           state.doneMesh=createItemMesh('burnt'); state.doneMesh.position.set(0,1.9,0);
           state.doneMesh.scale.setScalar(.8); o.group.add(state.doneMesh);
@@ -887,7 +933,7 @@ const assembly=(()=>{
   const meatM=createItemMesh('cooked_meat'); meatM.scale.setScalar(.75); wrapAnim.add(meatM);
   const rollM=createItemMesh('shawarma'); rollM.position.y=.1; rollM.visible=false; wrapAnim.add(rollM);
   const station=addStation({
-    id:'assembly', label:'卷饼台', pos:new THREE.Vector3(0,0,-2.9), mesh:g,
+    id:'assembly', label:'卷饼台', pos:new THREE.Vector3(-3.6,0,-3.1), mesh:g,
     interact(){
       if(state.phase==='done'){
         if(!player.holding){
@@ -950,7 +996,7 @@ const serveStation=(()=>{
     new THREE.MeshBasicMaterial({color:0xFFB5A7,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
   dishGlow.rotation.x=-Math.PI/2; dishGlow.position.set(0,1.2,.2); g.add(dishGlow);
   const station=addStation({
-    id:'serve', label:'出餐口', pos:new THREE.Vector3(0,0,-4.6), mesh:g,
+    id:'serve', label:'出餐口', pos:new THREE.Vector3(0,0,-5.3), mesh:g, colliderR:1.6,
     interact(){
       const h=player.holding;
       if(!h||!ITEMS[h].dish){ if(h) UI.flashTip('这还不是能送出的料理哦'); return; }
@@ -1087,7 +1133,7 @@ const player={
     this.pos.z+=this.vel.z*dt;
     // 边界
     this.pos.x=clamp(this.pos.x,-7.8,7.8);
-    this.pos.z=clamp(this.pos.z,-3.55,3.85);
+    this.pos.z=clamp(this.pos.z,-4.0,3.85);
     // 与工作台圆形碰撞
     stations.forEach(st=>{
       const cr=st.colliderR||1.05;
@@ -1171,10 +1217,13 @@ if(isTouch) touchUI.classList.add('on');
   const drop=document.getElementById('btn-drop');
   drop.addEventListener('pointerdown',e=>{
     e.preventDefault();
-    drop.setPointerCapture(e.pointerId);
-    Throw.start();
+    Throw.begin(e.clientX,e.clientY);
+    try{ drop.setPointerCapture(e.pointerId); }catch(_){}
   });
-  const release=e=>{ Throw.end(); };
+  drop.addEventListener('pointermove',e=>{
+    if(Throw.aiming&&!Throw.keyMode) Throw.updateAim(e.clientX,e.clientY);
+  });
+  const release=()=>{ Throw.end(); };
   drop.addEventListener('pointerup',release);
   drop.addEventListener('pointercancel',release);
 })();
@@ -1430,6 +1479,7 @@ const Orders={
     el.className='order-card';
     el.innerHTML=`<div class="order-face">${island.animal}</div>
       <div class="order-dish">${ITEMS[dish].icon} ${ITEMS[dish].name}</div>
+      <div class="order-pts">🪙 +${ITEMS[dish].score}</div>
       <div class="order-patience"><i style="width:100%"></i></div>`;
     document.getElementById('orders').appendChild(el);
     order.el=el;
@@ -1582,75 +1632,136 @@ function updateNearStation(){
 function tryInteract(){
   if(nearStation&&nearStation.interact) nearStation.interact();
 }
-/* 丢弃系统：轻点「丢」=就地丢弃(扣分)；长按蓄力=抛掷，命中回收桶免费，落空扣更多分 */
+/* 丢弃系统：王者荣耀式拖拽瞄准 —— 按住「丢」拖动控制方向与力度，白色轨迹点+粉色落点圈；
+   轻点=就地丢弃(扣分)；命中回收桶免费，落空扣分；拖回中心再松手=取消 */
 const DROP_FINE=8, MISS_FINE=10;
 const Throw={
-  charging:false, charge:0, CHARGE_TIME:.9, MIN_THROW:.22,
-  items:[], aim:null,
+  aiming:false, keyMode:false, aimDir:{x:0,z:1}, power:.35, moved:0, t0:0,
+  items:[], aim:null, dots:null,
   btn:document.getElementById('btn-drop'),
-  start(){
-    if(state!=='play'||this.charging) return;
-    if(!player.holding){ UI.flashTip('手里没有东西可以丢哦'); return; }
-    this.charging=true; this.charge=0;
-    if(!this.aim){
-      this.aim=new THREE.Mesh(new THREE.RingGeometry(.28,.4,26),
-        new THREE.MeshBasicMaterial({color:0xFF8FA3,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}));
-      this.aim.rotation.x=-Math.PI/2; scene.add(this.aim);
+  buildAimUI(){
+    if(this.aim) return;
+    this.aim=new THREE.Mesh(new THREE.RingGeometry(.3,.42,26),
+      new THREE.MeshBasicMaterial({color:0xFF8FA3,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));
+    this.aim.rotation.x=-Math.PI/2; scene.add(this.aim);
+    this.dots=new THREE.Group(); this.dots.visible=false; scene.add(this.dots);
+    for(let i=0;i<9;i++){
+      const d=new THREE.Mesh(new THREE.SphereGeometry(.085,8,6),
+        new THREE.MeshBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.9,depthWrite:false}));
+      this.dots.add(d);
     }
-    this.aim.visible=true;
+  },
+  begin(px,py){
+    if(state!=='play'||this.aiming) return;
+    if(!player.holding){ UI.flashTip('手里没有东西可以丢哦'); return; }
+    this.aiming=true; this.keyMode=false; this.moved=0; this.t0=performance.now();
+    this.buildAimUI();
+    this.aim.visible=true; this.dots.visible=true;
+    this.updateAim(px,py);
+  },
+  beginKey(){
+    if(state!=='play'||this.aiming) return;
+    if(!player.holding){ UI.flashTip('手里没有东西可以丢哦'); return; }
+    this.aiming=true; this.keyMode=true; this.moved=99; this.t0=performance.now();
+    this.power=.15;
+    this.buildAimUI();
+    this.aim.visible=true; this.dots.visible=true;
+  },
+  updateAim(px,py){
+    if(!this.aiming||this.keyMode) return;
+    const rect=this.btn.getBoundingClientRect();
+    const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+    const dx=px-cx, dy=py-cy;
+    const d=Math.hypot(dx,dy);
+    this.moved=Math.max(this.moved,d);
+    if(d<14){ // 还没拖出去：默认朝角色面前，最小力度
+      this.aimDir={x:Math.sin(player.facing),z:Math.cos(player.facing)};
+      this.power=.15;
+    }else{
+      // 屏幕→世界：右=+x，下=+z
+      this.aimDir={x:dx/d,z:dy/d};
+      this.power=.15+.85*Math.min(d/96,1);
+    }
+    this.btn.style.setProperty('--p',(this.power*100)+'%');
   },
   end(){
-    if(!this.charging) return;
-    this.charging=false;
-    const p=this.charge;
+    if(!this.aiming) return;
+    this.aiming=false; this.keyMode=false;
     this.btn.style.setProperty('--p','0%');
-    if(this.aim) this.aim.visible=false;
+    this.aim.visible=false; this.dots.visible=false;
     if(state!=='play') return;
-    if(p<this.MIN_THROW) this.dropInPlace();
-    else this.launch(p);
+    const held=performance.now()-this.t0;
+    if(this.moved<14){ // 手指没拖出去
+      if(held<280) this.dropInPlace();  // 快速轻点=就地丢
+      else UI.flashTip('已取消投掷');    // 按住不动再松手=取消
+      return;
+    }
+    this.launch(this.aimDir,this.power);
+  },
+  endKey(){
+    if(!this.aiming||!this.keyMode) return;
+    this.aiming=false;
+    this.btn.style.setProperty('--p','0%');
+    this.aim.visible=false; this.dots.visible=false;
+    if(state!=='play') return;
+    if(performance.now()-this.t0<280) this.dropInPlace();
+    else this.launch(this.aimDir,this.power);
   },
   cancel(){
-    this.charging=false;
+    this.aiming=false; this.keyMode=false;
     this.btn.style.setProperty('--p','0%');
-    if(this.aim) this.aim.visible=false;
+    if(this.aim){ this.aim.visible=false; this.dots.visible=false; }
   },
   penalize(n,tip){
     Game.score=Math.max(0,Game.score-n);
+    Game.fines+=n;
     UI.setScore(Game.score);
     UI.popScore('-'+n);
     UI.flashTip(tip);
     SFX.fail();
   },
   dropInPlace(){
+    if(!player.holding) return;
     const name=ITEMS[player.holding].name;
     FX.chip(player.pos.x,.4,player.pos.z);
     player.hold(null);
     this.penalize(DROP_FINE,`随手乱丢${name}，扣了 ${DROP_FINE} 分！想免费就丢进回收桶～`);
   },
-  launch(p){
+  launch(dir,p){
+    if(!player.holding) return;
     const key=player.holding;
     const mesh=createItemMesh(key);
-    const dx=Math.sin(player.facing), dz=Math.cos(player.facing);
-    mesh.position.set(player.pos.x+dx*.55,2.05,player.pos.z+dz*.55);
+    mesh.position.set(player.pos.x+dir.x*.55,2.05,player.pos.z+dir.z*.55);
     mesh.scale.setScalar(.92);
     scene.add(mesh);
+    const hs=1.2+p*9;
     this.items.push({mesh,key,prevY:2.05,
-      vx:dx*(2.6+p*7.5), vy:3.2+p*3.8, vz:dz*(2.6+p*7.5),
+      vx:dir.x*hs, vy:2.2+p*5, vz:dir.z*hs,
       spin:rand(2,5)});
     player.hold(null);
     SFX.pop();
   },
+  flight(p){ return {hs:1.2+p*9, vy:2.2+p*5}; },
   update(dt){
-    if(this.charging){
-      this.charge=Math.min(1,this.charge+dt/this.CHARGE_TIME);
-      this.btn.style.setProperty('--p',(this.charge*100)+'%');
-      // 落点预览：物品下落穿过桶口平面(y=1.0)的预测位置
-      const p=this.charge;
-      const dx=Math.sin(player.facing), dz=Math.cos(player.facing);
-      const hspd=2.6+p*7.5, vy=3.2+p*3.8;
-      const t=(vy+Math.sqrt(vy*vy+29.4))/14;
-      this.aim.position.set(player.pos.x+dx*(.55+hspd*t),1.08,player.pos.z+dz*(.55+hspd*t));
-      this.aim.material.opacity=.45+Math.sin(perf*10)*.25;
+    if(this.aiming&&!player.holding) this.cancel(); // 瞄准途中物品被放下/送出则自动取消
+    if(this.aiming){
+      if(this.keyMode){ // 键盘：力度随按住时长增长，方向跟随角色朝向
+        this.power=clamp(.15+(performance.now()-this.t0)/900*.85,.15,1);
+        this.aimDir={x:Math.sin(player.facing),z:Math.cos(player.facing)};
+        this.btn.style.setProperty('--p',(this.power*100)+'%');
+      }
+      const {hs,vy}=this.flight(this.power);
+      const T=(vy+Math.sqrt(vy*vy+29.4))/14; // 落到桶口高度 y=1.0 的飞行时间
+      const dx=this.aimDir.x, dz=this.aimDir.z;
+      const sx=player.pos.x+dx*.55, sz=player.pos.z+dz*.55;
+      const n=this.dots.children.length;
+      this.dots.children.forEach((d,i)=>{
+        const t=T*(i+1)/(n+1);
+        d.position.set(sx+dx*hs*t, 2.05+vy*t-7*t*t, sz+dz*hs*t);
+        d.material.opacity=.9-(i/n)*.45;
+      });
+      this.aim.position.set(sx+dx*hs*T,1.08,sz+dz*hs*T);
+      this.aim.material.opacity=.6+Math.sin(perf*9)*.25;
     }
     const t=trashStation.pos;
     for(let i=this.items.length-1;i>=0;i--){
@@ -1684,17 +1795,17 @@ const Throw={
     this.penalize(MISS_FINE,`没丢进回收桶，扣了 ${MISS_FINE} 分！再试一次瞄准点～`);
   }
 };
-function startDropCharge(){ Throw.start(); }
-function endDropCharge(){ Throw.end(); }
+function startDropCharge(){ Throw.beginKey(); }
+function endDropCharge(){ Throw.endKey(); }
 
 /* ---------------- 游戏流程 ---------------- */
 const GAME_DURATION=120;
 let state='menu';
 let perf=0;
 const Game={
-  score:0, combo:0, maxCombo:0, done:0, missed:0, timeLeft:GAME_DURATION,
+  score:0, combo:0, maxCombo:0, done:0, missed:0, fines:0, timeLeft:GAME_DURATION,
   reset(){
-    this.score=0; this.combo=0; this.maxCombo=0; this.done=0; this.missed=0;
+    this.score=0; this.combo=0; this.maxCombo=0; this.done=0; this.missed=0; this.fines=0;
     this.timeLeft=GAME_DURATION;
   }
 };
@@ -1712,7 +1823,7 @@ function resetStations(){
     const s=st.state;
     if(s.doneMesh) st.mesh.remove(s.doneMesh);
     s.item=null; s.progress=0; s.phase='idle'; s.doneMesh=null;
-    if(s.bar) s.bar.scale.x=.001;
+    if(s.bar){ s.bar.scale.x=.001; s.bar.material.color.setHex(0x7ED3AE); }
     if(s.glow){ s.glow.material.color.setHex(0xFF9B4D); s.glow.material.opacity=.9; }
   });
   // 榨汁机
@@ -1773,8 +1884,9 @@ function endGame(){
     '⭐'.repeat(stars)+'<span class="off">'+'⭐'.repeat(3-stars)+'</span>';
   document.getElementById('result-score').textContent=s;
   document.getElementById('r-done').textContent=Game.done;
-  document.getElementById('r-missed').textContent=Game.missed;
+  document.getElementById('r-miss').textContent=Game.missed;
   document.getElementById('r-combo').textContent=Game.maxCombo;
+  document.getElementById('r-fine').textContent='-'+Game.fines;
   document.getElementById('screen-result').classList.remove('hide');
 }
 document.getElementById('btn-start').addEventListener('click',startGame);
@@ -1799,8 +1911,15 @@ function updateGame(dt){
   if(Game.timeLeft<=0) endGame();
 }
 
-/* ---------------- 相机 ---------------- */
-const camOffset=new THREE.Vector3(0,10.6,9.8);
+/* ---------------- 相机（随屏幕比例自适应：竖屏拉远、横屏升高俯视） ---------------- */
+function camOffsetFor(){
+  const a=window.innerWidth/Math.max(1,window.innerHeight);
+  if(a>=1.5) return new THREE.Vector3(0,11.8,8.8);  // 横屏：更高更俯视，短屏也能看全厨房
+  if(a>=1.05) return new THREE.Vector3(0,11.0,9.4);
+  if(a>=.75) return new THREE.Vector3(0,11.4,10.2);
+  return new THREE.Vector3(0,12.6,11.6);            // 高瘦竖屏：拉远补偿窄视野
+}
+let camOffset=camOffsetFor();
 const camPos=new THREE.Vector3(0,14,20);
 function updateCamera(dt){
   if(state==='menu'){
@@ -1844,6 +1963,7 @@ window.addEventListener('resize',()=>{
   camera.aspect=window.innerWidth/window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth,window.innerHeight);
+  camOffset.copy(camOffsetFor());
 });
 
 document.getElementById('loading-tip').style.display='none';
